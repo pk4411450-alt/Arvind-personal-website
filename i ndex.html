@@ -59,3 +59,83 @@ footer {
 
 </body>
 </html>
+</style>
+</head>
+<body>
+<div class="page">
+  <section class="editor">
+    <h1>नजरी नक्शा डिजाइन एडिटर</h1>
+    <div class="fields">
+      <label>अंचल
+        <input id="anchal" value="पटोरी">
+      </label>
+      <label>मौजा
+        <input id="mauja" value="हजरत शिरोरा">
+      </label>
+      <label>थाना नंबर
+        <input id="thana" value="165">
+      </label>
+      <label>खेसरा / प्लॉट नंबर
+        <input id="khesra" value="919">
+      </label>
+      <label>दूसरा प्लॉट नंबर
+        <input id="plot2" value="2529">
+      </label>
+      <label>नक्शे का हरा रंग
+        <input id="color" type="color" value="#238b57">
+      </label>
+    </div>
+    <div class="actions">
+      <button onclick="updateMap()">नक्शा अपडेट करें</button>
+      <button class="secondary" onclick="window.print()">प्रिंट / PDF सेव करें</button>
+    </div>
+    <p class="hint">ऊपर जानकारी या रंग बदलकर “नक्शा अपडेट करें” दबाएँ। प्रिंट विकल्प से PDF भी सेव कर सकते हैं।</p>
+  </section>
+
+  <main class="map-card" id="mapCard">
+    <div class="map-title">200 मीटर का नजरी नक्शा</div>
+    <div class="map-content">
+      <div class="topline">
+        <div class="details">
+          <div>अंचल :- <span id="showAnchal">पटोरी</span></div>
+          <div>मौजा :- <span id="showMauja">हजरत शिरोरा</span></div>
+          <div>थाना नं० :- <span id="showThana">165</span></div>
+        </div>
+        <div class="compass">
+          <div>N</div><div class="rose">✥</div><div>W　　E</div><div>S</div>
+        </div>
+      </div>
+      <div class="north">उत्तर</div>
+      <div class="west-east">
+        <strong>पश्चिम</strong>
+        <div class="plot-area">
+          <div class="inner-plot" id="innerPlot">
+            <small>खेसरा प्लॉट</small>
+            <strong id="showKhesra">919</strong>
+            <small>दूसरा प्लॉट</small>
+            <strong id="showPlot2">2529</strong>
+          </div>
+        </div>
+        <strong>पूरब</strong>
+      </div>
+      <div class="south">दक्षिण</div>
+      <div class="footer">नजरी नक्शा — केवल सांकेतिक डिजाइन</div>
+    </div>
+  </main>
+</div>
+<script>
+function updateMap() {
+  const get = id => document.getElementById(id).value.trim();
+  document.getElementById('showAnchal').textContent = get('anchal');
+  document.getElementById('showMauja').textContent = get('mauja');
+  document.getElementById('showThana').textContent = get('thana');
+  document.getElementById('showKhesra').textContent = get('khesra');
+  document.getElementById('showPlot2').textContent = get('plot2');
+  const color = get('color');
+  document.documentElement.style.setProperty('--green', color);
+  document.documentElement.style.setProperty('--green-light', color + '33');
+}
+updateMap();
+</script>
+</body>
+</html>
